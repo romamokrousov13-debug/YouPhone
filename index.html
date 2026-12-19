@@ -296,13 +296,6 @@
   .cta h2{font-size:clamp(1.6rem,4.5vw,2.6rem);font-weight:850;letter-spacing:-.03em}
   .cta p{color:var(--muted);margin:12px auto 26px;max-width:52ch}
   .cta-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .btn-secondary{
-    background:#2a2e36;
-    color:#e6e9ef;
-    border:1px solid rgba(255,255,255,.14);
-    box-shadow:none;
-  }
-  .btn-secondary:hover{background:#343a44;border-color:rgba(255,255,255,.24)}
 
   footer{border-top:1px solid var(--border);padding:28px 0 40px;margin-top:40px}
   .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
@@ -503,13 +496,11 @@
       <h2>Готов собрать свой YouPhone?</h2>
       <p>Скачай приложение и начни с первого бренда. Это бесплатно.</p>
       <div class="cta-actions">
-        <a class="btn btn-primary" id="apkBtn" href="https://t.me/NexsusStudio/115" target="_blank" rel="noopener noreferrer">
+        <a class="btn btn-primary" id="apkBtn"
+           href="download/YouPhone_v5.0_.apk"
+           download="YouPhone_v5.0_.apk">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
           Скачать APK
-        </a>
-        <a class="btn btn-secondary" id="ghBtn" href="https://github.com/romamokrousov13-debug/YouPhone/blob/bc64ff5d4579850da946b5e521042ebfc434a286/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C/YouPhone_v5.0_.apk" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-          Скачать с GitHub
         </a>
       </div>
     </div>
@@ -742,25 +733,6 @@
 
   renderCamera();
   renderDemo();
-
-  const LINKS = {
-    apkBtn: 'https://t.me/NexsusStudio/115',
-    ghBtn: 'https://github.com/romamokrousov13-debug/YouPhone/blob/bc64ff5d4579850da946b5e521042ebfc434a286/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C/YouPhone_v5.0_.apk'
-  };
-  Object.entries(LINKS).forEach(([id, url])=>{
-    const el = document.getElementById(id);
-    el.addEventListener('click', (e)=>{
-      e.preventDefault();
-      try {
-        if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openLink) {
-          window.Telegram.WebApp.openLink(url);
-          return;
-        }
-      } catch(err){}
-      const win = window.open(url, '_blank', 'noopener,noreferrer');
-      if (!win) window.location.href = url;
-    });
-  });
 </script>
 </body>
 </html>
