@@ -3,189 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#08090d">
-  <meta name="description" content="YouPhone Studio — создавай собственные бренды и собирай смартфоны.">
-  <title>YouPhone Studio — Создай свой смартфон</title>
+  <meta name="theme-color" content="#111111">
+  <title>Скачать YouPhone v10.5.0</title>
   <style>
-    :root {
-      --bg: #08090d;
-      --panel: #11131b;
-      --panel-2: #171a24;
-      --line: rgba(255,255,255,.09);
-      --muted: #9da3b4;
-      --text: #f5f6fb;
-      --accent: #a78bfa;
-      --accent-2: #55d6be;
-    }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      color: var(--text);
-      background:
-        radial-gradient(ellipse at 50% -15%, rgba(124, 92, 255, .20), transparent 42%),
-        radial-gradient(ellipse at 100% 55%, rgba(48, 194, 170, .08), transparent 32%),
-        var(--bg);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #111;
+      color: #f2f2f2;
+      font-family: Arial, Helvetica, sans-serif;
     }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: .16;
-      background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-      background-size: 42px 42px;
-      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    main { width: 100%; max-width: 420px; text-align: center; }
+    h1 {
+      margin: 0 0 28px;
+      font-size: clamp(30px, 8vw, 42px);
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -1.2px;
     }
-    a { color: inherit; }
-    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; position: relative; }
-    header { padding: 26px 0; }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; letter-spacing: -.04em; }
-    .brand-mark {
-      width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
-      color: #0a0b10; font-weight: 950; background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 0 28px rgba(167,139,250,.25);
+    a {
+      display: inline-block;
+      padding: 15px 28px;
+      border-radius: 9px;
+      background: #f2f2f2;
+      color: #111;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      transition: background .15s ease;
     }
-    .brand span:last-child { font-size: 17px; }
-    .nav-tag { color: var(--muted); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
-    .hero { padding: 82px 0 72px; text-align: center; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 9px; color: #c6b8ff;
-      border: 1px solid rgba(167,139,250,.25); background: rgba(167,139,250,.08);
-      border-radius: 999px; padding: 9px 14px; font-size: 11px; font-weight: 800;
-      letter-spacing: .16em; text-transform: uppercase;
-    }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 12px var(--accent-2); }
-    h1 { margin: 25px auto 18px; max-width: 900px; font-size: clamp(44px, 8vw, 88px); line-height: .98; letter-spacing: -.075em; }
-    .grad { background: linear-gradient(100deg, #c5b5ff 10%, #8c9dff 52%, #63e3c9 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .lead { max-width: 620px; margin: 0 auto; color: var(--muted); font-size: clamp(16px, 2vw, 19px); line-height: 1.7; }
-    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 11px;
-      min-height: 54px; padding: 0 23px; border-radius: 14px; text-decoration: none;
-      font-size: 14px; font-weight: 850; transition: transform .2s, box-shadow .2s, border-color .2s;
-    }
-    .btn:hover { transform: translateY(-3px); }
-    .btn svg { width: 19px; height: 19px; }
-    .btn-primary { color: #090a10; background: linear-gradient(110deg, #c0adff, #65e0c8); box-shadow: 0 12px 35px rgba(137,160,255,.2); }
-    .btn-primary:hover { box-shadow: 0 16px 42px rgba(137,160,255,.32); }
-    .btn-ghost { border: 1px solid var(--line); color: #d7d9e3; background: rgba(255,255,255,.035); }
-    .version { margin-top: 15px; color: #747b8e; font-size: 12px; }
-    .showcase {
-      margin: 0 auto; width: min(820px, 100%); min-height: 260px; position: relative;
-      display: grid; place-items: center; overflow: hidden; border-radius: 28px;
-      border: 1px solid rgba(255,255,255,.11);
-      background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.012));
-      box-shadow: 0 30px 100px rgba(0,0,0,.4), inset 0 1px rgba(255,255,255,.06);
-    }
-    .showcase::before, .showcase::after { content: ""; position: absolute; border-radius: 50%; filter: blur(2px); }
-    .showcase::before { width: 300px; height: 300px; background: rgba(138,113,255,.18); top: -190px; left: 12%; }
-    .showcase::after { width: 250px; height: 250px; background: rgba(66,220,190,.12); bottom: -180px; right: 12%; }
-    .device {
-      position: relative; z-index: 1; width: 112px; height: 210px; padding: 7px; border-radius: 25px;
-      border: 1px solid rgba(255,255,255,.35); background: linear-gradient(145deg, #4a4e5e, #11131b 45%, #777d91);
-      transform: rotate(-9deg); box-shadow: 24px 24px 55px rgba(0,0,0,.55), -12px -8px 40px rgba(167,139,250,.13);
-    }
-    .screen { height: 100%; border-radius: 19px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 30% 25%, #8d7aff, transparent 35%), linear-gradient(145deg, #182a3d, #090b13 70%); }
-    .screen-mark { font-size: 27px; font-weight: 950; letter-spacing: -.1em; color: white; text-shadow: 0 0 25px #9b8cff; }
-    .showcase-label { position: absolute; z-index: 2; right: 7%; bottom: 24px; color: #a8adbd; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
-    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 70px 0 86px; }
-    .feature { padding: 23px; border: 1px solid var(--line); border-radius: 18px; background: rgba(17,19,27,.72); }
-    .feature-icon { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 12px; background: rgba(167,139,250,.12); color: #c7b9ff; font-size: 18px; }
-    .feature h3 { margin: 17px 0 8px; font-size: 16px; }
-    .feature p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
-    #download { padding: 0 0 90px; }
-    .final {
-      text-align: center; padding: 58px 24px; border: 1px solid rgba(167,139,250,.2); border-radius: 26px;
-      background: radial-gradient(ellipse at 50% 0%, rgba(167,139,250,.15), transparent 58%), #10121a;
-      box-shadow: 0 25px 80px rgba(0,0,0,.25);
-    }
-    .final h2 { margin: 20px auto 12px; max-width: 700px; font-size: clamp(30px, 5vw, 48px); letter-spacing: -.055em; }
-    .final p { color: var(--muted); margin: 0 auto; line-height: 1.65; }
-    .acts { display: flex; justify-content: center; margin-top: 27px; }
-    footer { border-top: 1px solid var(--line); padding: 22px 0 30px; color: #73798a; font-size: 12px; }
-    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
-    @media (max-width: 700px) {
-      .hero { padding: 58px 0 50px; }
-      .features { grid-template-columns: 1fr; padding: 48px 0 62px; }
-      .showcase { min-height: 230px; }
-      .nav-tag { display: none; }
-      .final { padding: 44px 19px; }
-    }
+    a:hover { background: #d8d8d8; }
+    a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
   </style>
 </head>
 <body>
-  <header class="wrap">
-    <nav class="nav" aria-label="Главная навигация">
-      <a class="brand" href="#" aria-label="YouPhone Studio — главная">
-        <span class="brand-mark">Y</span><span>YouPhone Studio</span>
-      </a>
-      <div class="nav-tag">Your design. Your device.</div>
-    </nav>
-  </header>
-
   <main>
-    <section class="hero wrap">
-      <div class="eyebrow"><span class="dot"></span> YouPhone Studio · Android</div>
-      <h1>Создай смартфон.<br><span class="grad">Создай свой бренд.</span></h1>
-      <p class="lead">Твоя собственная студия технологий. Придумывай бренды, проектируй устройства и собирай смартфоны так, как хочешь именно ты.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#download">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-          Скачать приложение
-        </a>
-        <a class="btn btn-ghost" href="#features">Узнать больше</a>
-      </div>
-      <div class="version">Версия 10.5.0 · Бесплатно для Android</div>
-
-      <div class="showcase" aria-label="Декоративная иллюстрация смартфона">
-        <div class="device"><div class="screen"><div class="screen-mark">Y.</div></div></div>
-        <div class="showcase-label">Design your future</div>
-      </div>
-    </section>
-
-    <section class="features wrap" id="features">
-      <article class="feature">
-        <div class="feature-icon">✦</div>
-        <h3>Создавай свои бренды</h3>
-        <p>Придумывай названия, выбирай характер компании и создавай собственную линейку устройств.</p>
-      </article>
-      <article class="feature">
-        <div class="feature-icon">▣</div>
-        <h3>Проектируй устройства</h3>
-        <p>Настраивай корпус, камеры, экран, материалы, цвета и множество деталей дизайна.</p>
-      </article>
-      <article class="feature">
-        <div class="feature-icon">⚙</div>
-        <h3>Собирай технологии</h3>
-        <p>Подбирай комплектующие, оформляй коробку и представляй готовую модель публике.</p>
-      </article>
-    </section>
-
-    <section id="download" class="wrap">
-      <div class="final">
-        <div class="eyebrow">YouPhone Studio</div>
-        <h2>Готов выпустить свой <span class="grad">первый хит</span>?</h2>
-        <p>Скачай приложение для Android и основывай бренд. Это бесплатно.</p>
-        <div class="acts">
-          <a class="btn btn-primary" id="apkBtn" href="download/YouPhone_v10.5.0_.apk" download="YouPhone_v10.5.0_.apk">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-            Скачать APK
-          </a>
-        </div>
-      </div>
-    </section>
+    <h1>YouPhone v10.5.0</h1>
+    <a href="download/YouPhone_v10.5.0_.apk" download="YouPhone_v10.5.0_.apk">Скачать</a>
   </main>
-
-  <footer>
-    <div class="wrap footer-inner">
-      <span>© YouPhone Studio</span>
-      <span>Создавай. Проектируй. Выпускай.</span>
-    </div>
-  </footer>
 </body>
 </html>
